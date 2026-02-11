@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/18/2025 3:39:15 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ASUS_F555Q"
+  DTS:CreatorName="ASUS_F555Q\ASUS"
+  DTS:DTSID="{74C3D0F3-4C56-4B84-B26A-3F42F56D6E2E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{15054155-BBF3-4BFB-94CD-3AA25296B7AA}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.A24_FP_DM]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A2980D3B-95E7-4FAE-A23F-6BA44B71275A}"
+      DTS:ObjectName="localhost.A24_FP_DM">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=A24_FP_DM;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{A2980D3B-95E7-4FAE-A23F-6BA44B71275A}localhost.A24_FP_DM;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Insert Date Dimension Data"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{B15E4DDB-63C2-4C78-9080-0A52BD69CE30}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Insert Date Dimension Data"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A2980D3B-95E7-4FAE-A23F-6BA44B71275A}"
+          SQLTask:SqlStatementSource="WITH DateRange AS (&#xA;    SELECT CAST('2010-01-01' AS DATE) AS dt&#xA;    UNION ALL&#xA;    SELECT DATEADD(DAY, 1, dt)&#xA;    FROM DateRange&#xA;    WHERE dt &lt; '2030-12-31'&#xA;)&#xA;INSERT INTO dim_date&#xA;SELECT &#xA;    CAST(FORMAT(dt, 'yyyyMMdd') AS INT) AS date_id,&#xA;    dt AS full_date,&#xA;    DAY(dt) AS day,&#xA;    MONTH(dt) AS month,&#xA;    DATENAME(MONTH, dt) AS month_name,&#xA;    YEAR(dt) AS year,&#xA;    DATEPART(QUARTER, dt) AS quarter,&#xA;    DATENAME(WEEKDAY, dt) AS weekday_name,&#xA;    CASE WHEN DATENAME(WEEKDAY, dt) IN ('Saturday', 'Sunday') THEN 'Yes' ELSE 'No' END AS is_weekend&#xA;FROM DateRange&#xA;OPTION (MAXRECURSION 0);&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche d'exécution de requêtes SQL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{98888034-DC1B-4B22-B3EE-FEA976D74E0D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche d'exécution de requêtes SQL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A2980D3B-95E7-4FAE-A23F-6BA44B71275A}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dim_date" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{95289F45-FBE5-4EA2-9F57-1FAEE3B3CD6F}"
+      DTS:From="Package\Tâche d'exécution de requêtes SQL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\SQL_Insert Date Dimension Data" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="232.8,41.6"
+          Id="Package\SQL_Insert Date Dimension Data"
+          TopLeft="245.499986886979,186.633332073755" />
+        <NodeLayout
+          Size="243.2,41.6"
+          Id="Package\Tâche d'exécution de requêtes SQL"
+          TopLeft="231.333322633472,61.4999998191992" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="352.933322633472,103.099999819199">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.96666425350628,83.5333322545555"
+              Start="0,0"
+              End="8.96666425350628,76.0333322545555">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.7666661272777" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,37.7666661272777"
+                    Point2="0,41.7666661272777"
+                    Point3="4,41.7666661272777" />
+                  <mssgle:LineSegment
+                    End="4.96666425350628,41.7666661272777" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.96666425350628,41.7666661272777"
+                    Point2="8.96666425350628,41.7666661272777"
+                    Point3="8.96666425350628,45.7666661272777" />
+                  <mssgle:LineSegment
+                    End="8.96666425350628,76.0333322545555" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

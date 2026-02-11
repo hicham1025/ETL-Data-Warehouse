@@ -1,0 +1,1714 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/16/2025 4:24:13 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ASUS_F555Q"
+  DTS:CreatorName="ASUS_F555Q\ASUS"
+  DTS:DTSID="{5025DDC3-03CE-4FC5-9A57-C7783F8DB30D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="32"
+  DTS:VersionGUID="{A78E74DE-7A7E-4AA4-8477-DB52D24EADA5}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Flat File Connection Manager]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{BA84DF26-364D-46FF-B021-31B0E19F1685}"
+      DTS:ObjectName="Flat File Connection Manager">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="F:\master2\DSTI\dsti courses\Datawarehousing &amp; ETL\finalproject\source_crm\rejected_customers.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cst_id"
+              DTS:DTSID="{A1C6AFDF-A883-4911-9FE9-102310F65278}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cst_key"
+              DTS:DTSID="{2AF2663A-9510-48DF-B55F-BCED8D57CA51}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cst_firstname"
+              DTS:DTSID="{16359255-C707-4971-A906-86375EAA41A7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cst_lastname"
+              DTS:DTSID="{B4B68CBD-4253-4DA7-86C0-AD253BC5B1FB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cst_marital_status"
+              DTS:DTSID="{8B88094D-816E-409F-8361-49853CA5A033}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cst_gndr"
+              DTS:DTSID="{E2BF6696-0483-4BAC-AD6E-08C0B5DB23D5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="cst_create_date"
+              DTS:DTSID="{6FD58A7F-E5AD-4C0D-9264-C914C9D41C44}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="dc_cst_id"
+              DTS:DTSID="{85D2616A-C98D-462F-8610-63D59B08D488}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="dc_cst_key"
+              DTS:DTSID="{01C135E0-B046-4D09-B5B2-4F3D0D89F9EB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="7"
+              DTS:TextQualified="True"
+              DTS:ObjectName="dc_cst_create_date"
+              DTS:DTSID="{C0A7B4EE-0BFA-4D27-9D64-AE81DB8B553D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="dc_firstname"
+              DTS:DTSID="{3559BEA7-35F2-46C2-AF2D-D33CE702B5BB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="dc_lastname"
+              DTS:DTSID="{30E182B3-FBDF-489E-AB98-71F2AA8C023E}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.A24_FP_ODS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{CAF0BD2A-BC3C-4B53-8C48-7FF868E56C1D}"
+      DTS:ObjectName="localhost.A24_FP_ODS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=A24_FP_ODS;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{CAF0BD2A-BC3C-4B53-8C48-7FF868E56C1D}localhost.A24_FP_ODS;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.A24_FP_sta]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{DC13FB7C-E035-43E8-8044-55CBBA3F4760}"
+      DTS:ObjectName="localhost.A24_FP_sta">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=A24_FP_sta;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{DC13FB7C-E035-43E8-8044-55CBBA3F4760}localhost.A24_FP_sta;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Transform sta_customer"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{760E35C6-719C-4B08-A161-D18D6BB0D4C2}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transform sta_customer"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Transform sta_customer\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transform sta_customer\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Inputs[Entrée de colonne dérivée].Columns[cst_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_id"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_id]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Inputs[Entrée de colonne dérivée].Columns[cst_key]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_key"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_key]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Inputs[Entrée de colonne dérivée].Columns[cst_firstname]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_firstname"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_firstname]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Inputs[Entrée de colonne dérivée].Columns[cst_lastname]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_lastname"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_lastname]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Inputs[Entrée de colonne dérivée].Columns[cst_create_date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_create_date"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_create_date]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\Transform sta_customer\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="IgnoreFailure"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_id]"
+                      name="dc_cst_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_I4)#{Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_id]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)cst_id</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_key]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_key]"
+                      name="dc_cst_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[TRIM](#{Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_key]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(cst_key)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_create_date]"
+                      dataType="date"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_create_date]"
+                      name="dc_cst_create_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_DATE)#{Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_create_date]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DATE)cst_create_date</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_firstname]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_firstname]"
+                      name="dc_firstname"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[TRIM](#{Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_firstname]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(cst_firstname)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_lastname]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_lastname]"
+                      name="dc_lastname"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[TRIM](#{Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_lastname]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(cst_lastname)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\Transform sta_customer\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform sta_customer\Conversion de données"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transform sta_customer\Conversion de données.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Conversion de données.Inputs[Entrée de conversion de données].Columns[dc_firstname]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="dc_firstname"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_firstname]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Conversion de données.Inputs[Entrée de conversion de données].Columns[dc_lastname]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="dc_lastname"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_lastname]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Conversion de données.Inputs[Entrée de conversion de données].Columns[cst_key]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_key"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_key]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\Transform sta_customer\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données].Columns[dc_firstname_str]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données].Columns[dc_firstname_str]"
+                      name="dc_firstname_str"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_firstname]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données].Columns[dc_lastname_str]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données].Columns[dc_lastname_str]"
+                      name="dc_lastname_str"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_lastname]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données].Columns[dc_ cst_key_str]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données].Columns[dc_ cst_key_str]"
+                      name="dc_ cst_key_str"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_key]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\Transform sta_customer\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform sta_customer\Destination de fichier plat"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Destination de fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Destination de fichier plat"
+              localeId="1036"
+              name="Destination de fichier plat"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les données remplaceront ou seront ajoutées au fichier de destination."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.Null"
+                  description="Spécifie le texte à enregistrer sur le fichier de destination avant d'enregistrer des données."
+                  expressionType="Notify"
+                  name="Header" />
+                <property
+                  dataType="System.Boolean"
+                  description="Quand le qualificateur de texte est activé, spécifie si le qualificateur de texte dans les données écrites dans le fichier de destination va être échappé ou non."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform sta_customer\Destination de fichier plat.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Flat File Connection Manager]"
+                  connectionManagerRefId="Package.ConnectionManagers[Flat File Connection Manager]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat]"
+                  hasSideEffects="true"
+                  name="Entrée de destination de fichier plat">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[cst_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_id"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_id]"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_id]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[cst_key]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_key"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_key]"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_key]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[cst_firstname]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_firstname"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_firstname]"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_firstname]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[cst_lastname]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_lastname"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_lastname]"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_lastname]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[cst_marital_status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_marital_status"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_marital_status]"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_marital_status]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[cst_gndr]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_gndr"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_gndr]"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_gndr]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[cst_create_date]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_create_date"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_create_date]"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_create_date]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[dc_cst_id]"
+                      cachedDataType="i4"
+                      cachedName="dc_cst_id"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[dc_cst_id]"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_id]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[dc_cst_key]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="dc_cst_key"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[dc_cst_key]"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_key]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[dc_cst_create_date]"
+                      cachedDataType="date"
+                      cachedName="dc_cst_create_date"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[dc_cst_create_date]"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_create_date]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[dc_firstname]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="dc_firstname"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[dc_firstname]"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_firstname]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].Columns[dc_lastname]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="dc_lastname"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[dc_lastname]"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_lastname]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_id" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_key]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_key" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_firstname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_firstname" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_lastname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_lastname" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_marital_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_marital_status" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_gndr]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_gndr" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[cst_create_date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[dc_cst_id]"
+                      dataType="i4"
+                      name="dc_cst_id" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[dc_cst_key]"
+                      dataType="i4"
+                      name="dc_cst_key" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[dc_cst_create_date]"
+                      dataType="date"
+                      name="dc_cst_create_date" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[dc_firstname]"
+                      dataType="wstr"
+                      length="50"
+                      name="dc_firstname" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat].ExternalColumns[dc_lastname]"
+                      dataType="wstr"
+                      length="50"
+                      name="dc_lastname" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Transform sta_customer\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[ods_customer]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform sta_customer\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.A24_FP_ODS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.A24_FP_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[cst_marital_status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_marital_status"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_marital_status]"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_marital_status]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[cst_gndr]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_gndr"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_gndr]"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_gndr]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[dc_cst_id]"
+                      cachedDataType="i4"
+                      cachedName="dc_cst_id"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_id]"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_id]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[dc_ cst_key_str]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="dc_ cst_key_str"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_key]"
+                      lineageId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données].Columns[dc_ cst_key_str]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[dc_firstname_str]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="dc_firstname_str"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_firstname]"
+                      lineageId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données].Columns[dc_firstname_str]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[dc_lastname_str]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="dc_lastname_str"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_lastname]"
+                      lineageId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données].Columns[dc_lastname_str]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[dc_cst_create_date]"
+                      cachedDataType="date"
+                      cachedName="dc_cst_create_date"
+                      externalMetadataColumnId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_create_date]"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_create_date]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_id]"
+                      dataType="i4"
+                      name="cst_id" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_key]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_key" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_firstname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="cst_firstname" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_lastname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="cst_lastname" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_marital_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="cst_marital_status" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_gndr]"
+                      codePage="1252"
+                      dataType="str"
+                      length="1"
+                      name="cst_gndr" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[cst_create_date]"
+                      dataType="dbDate"
+                      name="cst_create_date" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform sta_customer\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform sta_customer\Fractionnement conditionnel"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="Fractionnement conditionnel"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transform sta_customer\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel].Columns[dc_cst_id]"
+                      cachedDataType="i4"
+                      cachedName="dc_cst_id"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_id]" />
+                    <inputColumn
+                      refId="Package\Transform sta_customer\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel].Columns[dc_cst_create_date]"
+                      cachedDataType="date"
+                      cachedName="dc_cst_create_date"
+                      lineageId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_create_date]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform sta_customer\Fractionnement conditionnel.Outputs[ValidCustomer]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="ValidCustomer"
+                  synchronousInputId="Package\Transform sta_customer\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">![ISNULL](#{Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_id]}) &amp;&amp; ![ISNULL](#{Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_create_date]})</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(dc_cst_id) &amp;&amp; !ISNULL(dc_cst_create_date)</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform sta_customer\Fractionnement conditionnel.Outputs[InvalidCustomer]"
+                  description="Sortie 2 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="InvalidCustomer"
+                  synchronousInputId="Package\Transform sta_customer\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">[ISNULL](#{Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[dc_cst_id]})</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(dc_cst_id)</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">1</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform sta_customer\Fractionnement conditionnel.Outputs[Sortie par défaut de fractionnement conditionnel]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Sortie par défaut de fractionnement conditionnel"
+                  synchronousInputId="Package\Transform sta_customer\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform sta_customer\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\Transform sta_customer\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform sta_customer\OLE_SRC_ods_customer"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="OLE_SRC_ods_customer"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[sta_Customer]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.A24_FP_sta]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.A24_FP_sta]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_id]"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_id]"
+                      name="cst_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_key]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_key]"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_key]"
+                      name="cst_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_firstname]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_firstname]"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_firstname]"
+                      name="cst_firstname"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_lastname]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_lastname]"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_lastname]"
+                      name="cst_lastname"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_marital_status]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_marital_status]"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_marital_status]"
+                      name="cst_marital_status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_gndr]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_gndr]"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_gndr]"
+                      name="cst_gndr"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_create_date]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_create_date]"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_create_date]"
+                      name="cst_create_date"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_id" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_key]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_key" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_firstname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_firstname" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_lastname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_lastname" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_marital_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_marital_status" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_gndr]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_gndr" />
+                    <externalMetadataColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].ExternalColumns[cst_create_date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="cst_create_date" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_id]"
+                      name="cst_id" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_key]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_key]"
+                      name="cst_key" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_firstname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_firstname]"
+                      name="cst_firstname" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_lastname]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_lastname]"
+                      name="cst_lastname" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_marital_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_marital_status]"
+                      name="cst_marital_status" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_gndr]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_gndr]"
+                      name="cst_gndr" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_create_date]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[cst_create_date]"
+                      name="cst_create_date" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transform sta_customer\ValidCustomerID"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="ValidCustomerID"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transform sta_customer\ValidCustomerID.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transform sta_customer\ValidCustomerID.Inputs[Entrée de fractionnement conditionnel].Columns[cst_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="cst_id"
+                      lineageId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transform sta_customer\ValidCustomerID.Outputs[ValidCustomerID]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="ValidCustomerID"
+                  synchronousInputId="Package\Transform sta_customer\ValidCustomerID.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">[LEN]([TRIM](#{Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_id]})) &gt; 0 &amp;&amp; [FINDSTRING]("0123456789",[SUBSTRING]([TRIM](#{Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB].Columns[cst_id]}),1,1),1) &gt; 0</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">LEN(TRIM(cst_id)) &gt; 0 &amp;&amp; FINDSTRING("0123456789",SUBSTRING(TRIM(cst_id),1,1),1) &gt; 0</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform sta_customer\ValidCustomerID.Outputs[Sortie par défaut de fractionnement conditionnel]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Sortie par défaut de fractionnement conditionnel"
+                  synchronousInputId="Package\Transform sta_customer\ValidCustomerID.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transform sta_customer\ValidCustomerID.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\Transform sta_customer\ValidCustomerID.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transform sta_customer\ValidCustomerID.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\ValidCustomerID.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transform sta_customer\ValidCustomerID.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transform sta_customer\ValidCustomerID.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Transform sta_customer.Paths[InvalidCustomer]"
+              endId="Package\Transform sta_customer\Destination de fichier plat.Inputs[Entrée de destination de fichier plat]"
+              name="InvalidCustomer"
+              startId="Package\Transform sta_customer\Fractionnement conditionnel.Outputs[InvalidCustomer]" />
+            <path
+              refId="Package\Transform sta_customer.Paths[Sortie de colonne dérivée]"
+              endId="Package\Transform sta_customer\Conversion de données.Inputs[Entrée de conversion de données]"
+              name="Sortie de colonne dérivée"
+              startId="Package\Transform sta_customer\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\Transform sta_customer.Paths[Sortie de conversion de données]"
+              endId="Package\Transform sta_customer\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+              name="Sortie de conversion de données"
+              startId="Package\Transform sta_customer\Conversion de données.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\Transform sta_customer.Paths[Sortie de source OLE DB]"
+              endId="Package\Transform sta_customer\ValidCustomerID.Inputs[Entrée de fractionnement conditionnel]"
+              name="Sortie de source OLE DB"
+              startId="Package\Transform sta_customer\OLE_SRC_ods_customer.Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\Transform sta_customer.Paths[ValidCustomer]"
+              endId="Package\Transform sta_customer\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="ValidCustomer"
+              startId="Package\Transform sta_customer\Fractionnement conditionnel.Outputs[ValidCustomer]" />
+            <path
+              refId="Package\Transform sta_customer.Paths[ValidCustomerID]"
+              endId="Package\Transform sta_customer\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="ValidCustomerID"
+              startId="Package\Transform sta_customer\ValidCustomerID.Outputs[ValidCustomerID]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche d'exécution de requêtes SQL"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{9162A178-6DEF-4ED4-B46D-9416BB7F59A5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche d'exécution de requêtes SQL"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{CAF0BD2A-BC3C-4B53-8C48-7FF868E56C1D}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE ods_customer" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{9D48CAC3-408C-4E65-9E4A-B275AC45E91D}"
+      DTS:From="Package\Tâche d'exécution de requêtes SQL"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Transform sta_customer" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="191.2,41.6"
+          Id="Package\Transform sta_customer"
+          TopLeft="247.166653462583,149.366665666236" />
+        <NodeLayout
+          Size="243.2,41.6"
+          Id="Package\Tâche d'exécution de requêtes SQL"
+          TopLeft="237.999988935888,38.0999999819199" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="359.599988935888,79.6999999819199">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-16.8333354733055,69.6666656843159"
+              Start="0,0"
+              End="-16.8333354733055,62.1666656843159">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.833332842158" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.833332842158"
+                    Point2="0,34.833332842158"
+                    Point3="-4,34.833332842158" />
+                  <mssgle:LineSegment
+                    End="-12.8333354733055,34.833332842158" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-12.8333354733055,34.833332842158"
+                    Point2="-16.8333354733055,34.833332842158"
+                    Point3="-16.8333354733055,38.833332842158" />
+                  <mssgle:LineSegment
+                    End="-16.8333354733055,62.1666656843159" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Transform sta_customer">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="197.6,41.6"
+          Id="Package\Transform sta_customer\OLE_SRC_ods_customer"
+          TopLeft="224.666654691928,43.6333330681589" />
+        <NodeLayout
+          Size="195.2,41.6"
+          Id="Package\Transform sta_customer\Colonne dérivée"
+          TopLeft="217.93054558799,250.866665169034" />
+        <NodeLayout
+          Size="208.8,41.6"
+          Id="Package\Transform sta_customer\Fractionnement conditionnel"
+          TopLeft="204.388881300335,426.899997486869" />
+        <NodeLayout
+          Size="195.2,60"
+          Id="Package\Transform sta_customer\Destination de fichier plat"
+          TopLeft="599.111078677631,420.45555321519" />
+        <EdgeLayout
+          Id="Package\Transform sta_customer.Paths[InvalidCustomer]"
+          TopLeft="413.188881300335,449.07777535103">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="185.922197377296,0"
+              Start="0,0"
+              End="178.422197377296,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="178.422197377296,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="52.5958057198981,5,73.2305859375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\Transform sta_customer\Conversion de données"
+          TopLeft="222.050915733233,334.948146611007" />
+        <EdgeLayout
+          Id="Package\Transform sta_customer.Paths[Sortie de colonne dérivée]"
+          TopLeft="315.790730660611,292.466665169034">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,42.4814814419731"
+              Start="0,0"
+              End="0,34.9814814419731">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.9814814419731" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform sta_customer.Paths[Sortie de conversion de données]"
+          TopLeft="312.419898516784,376.548146611007">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.3518508758626"
+              Start="0,0"
+              End="0,42.8518508758626">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.8518508758626" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-8,13.4259254379313,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156.8,41.6"
+          Id="Package\Transform sta_customer\ValidCustomerID"
+          TopLeft="232.814802394882,151.685184224263" />
+        <EdgeLayout
+          Id="Package\Transform sta_customer.Paths[ValidCustomerID]"
+          TopLeft="313.372673991436,193.285184224263">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,57.5814809447711"
+              Start="0,0"
+              End="0,50.0814809447711">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,50.0814809447711" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-37.82439453125,20.1662287536356,75.6487890625,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Transform sta_customer.Paths[Sortie de source OLE DB]"
+          TopLeft="323.466654691928,85.2333330681589">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-12.2518522970469,66.4518511561038"
+              Start="0,0"
+              End="-12.2518522970469,58.9518511561038">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.2259255780519" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.2259255780519"
+                    Point2="0,33.2259255780519"
+                    Point3="-4,33.2259255780519" />
+                  <mssgle:LineSegment
+                    End="-8.25185229704692,33.2259255780519" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-8.25185229704692,33.2259255780519"
+                    Point2="-12.2518522970469,33.2259255780519"
+                    Point3="-12.2518522970469,37.2259255780519" />
+                  <mssgle:LineSegment
+                    End="-12.2518522970469,58.9518511561038" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Transform sta_customer\Destination OLE DB"
+          TopLeft="222.166654828522,509.944441832878" />
+        <EdgeLayout
+          Id="Package\Transform sta_customer.Paths[ValidCustomer]"
+          TopLeft="308.277768064429,468.49999748687">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41.4444443460085"
+              Start="0,0"
+              End="0,33.9444443460085">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.9444443460085" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-32.701875,12.0977104542542,65.40375,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform sta_customer\OLE_SRC_ods_customer">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transform sta_customer\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

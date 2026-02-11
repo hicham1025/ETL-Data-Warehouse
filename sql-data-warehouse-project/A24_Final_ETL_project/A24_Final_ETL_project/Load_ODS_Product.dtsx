@@ -1,0 +1,1285 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/17/2025 10:02:17 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ASUS_F555Q"
+  DTS:CreatorName="ASUS_F555Q\ASUS"
+  DTS:DTSID="{9E05F43D-1553-4430-8006-6B8F07CB844F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{D4049A5E-63DC-4425-8BCD-D31E8C38D456}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.A24_FP_ODS]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{AF9BAA62-81B2-4684-8C04-5D460B22B693}"
+      DTS:ObjectName="localhost.A24_FP_ODS">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=A24_FP_ODS;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{AF9BAA62-81B2-4684-8C04-5D460B22B693}localhost.A24_FP_ODS;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[localhost.A24_FP_sta]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E9C9BEB4-DDAA-45EE-AF59-83703123FDFF}"
+      DTS:ObjectName="localhost.A24_FP_sta">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=A24_FP_sta;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{E9C9BEB4-DDAA-45EE-AF59-83703123FDFF}localhost.A24_FP_sta;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\sql_truncate ODS_product"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{D8FE4A7C-58FA-45CA-90DC-408A972260EC}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="sql_truncate ODS_product"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{AF9BAA62-81B2-4684-8C04-5D460B22B693}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE ods_product" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche de flux de données"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{4B166BE5-3663-4FC4-A956-0F82987ECDB1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche de flux de données"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Tâche de flux de données\CSPL"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="CSPL"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\CSPL.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\CSPL.Inputs[Entrée de fractionnement conditionnel].Columns[prd_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="prd_id"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_id]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\CSPL.Inputs[Entrée de fractionnement conditionnel].Columns[prd_key]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="prd_key"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_key]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\CSPL.Inputs[Entrée de fractionnement conditionnel].Columns[prd_nm]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="prd_nm"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_nm]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\CSPL.Outputs[valid rows]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="valid rows"
+                  synchronousInputId="Package\Tâche de flux de données\CSPL.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">![ISNULL](#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_id]}) &amp;&amp; [TRIM](#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_key]}) != "" &amp;&amp; [TRIM](#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_nm]}) != ""</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(prd_id) &amp;&amp; TRIM(prd_key) != "" &amp;&amp; TRIM(prd_nm) != ""</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\CSPL.Outputs[Sortie par défaut de fractionnement conditionnel]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="Sortie par défaut de fractionnement conditionnel"
+                  synchronousInputId="Package\Tâche de flux de données\CSPL.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\CSPL.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\Tâche de flux de données\CSPL.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\CSPL.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\CSPL.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\CSPL.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\CSPL.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\DCNV"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="DCNV"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\DCNV.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\DCNV.Inputs[Entrée de conversion de données].Columns[dc_prd_key]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="dc_prd_key"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_key]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\DCNV.Inputs[Entrée de conversion de données].Columns[dc_prd_nm]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="dc_prd_nm"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_nm]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\DCNV.Inputs[Entrée de conversion de données].Columns[dc_prd_line]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="dc_prd_line"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_line]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\Tâche de flux de données\DCNV.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données].Columns[dc_prd_key_str]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données].Columns[dc_prd_key_str]"
+                      name="dc_prd_key_str"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_key]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données].Columns[dc_prd_nm_str]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données].Columns[dc_prd_nm_str]"
+                      name="dc_prd_nm_str"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_nm]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données].Columns[dc_prd_line_str]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="10"
+                      lineageId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données].Columns[dc_prd_line_str]"
+                      name="dc_prd_line_str"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_line]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\DCNV.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\Tâche de flux de données\DCNV.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DCNV.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\DCNV.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DCNV.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\DCNV.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\DER"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="DER"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée].Columns[prd_id]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="prd_id"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_id]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée].Columns[prd_key]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="prd_key"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_key]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée].Columns[prd_nm]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="prd_nm"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_nm]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée].Columns[prd_cost]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="prd_cost"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_cost]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée].Columns[prd_line]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="prd_line"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_line]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée].Columns[prd_start_dt]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="prd_start_dt"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_start_dt]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée].Columns[prd_end_dt]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="prd_end_dt"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_end_dt]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_id]"
+                      name="dc_prd_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_I4)#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_id]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)prd_id</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_key]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_key]"
+                      name="dc_prd_key"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[TRIM](#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_key]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(prd_key)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_nm]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_nm]"
+                      name="dc_prd_nm"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[TRIM](#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_nm]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(prd_nm)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_cost]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_cost]"
+                      name="dc_prd_cost"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[ISNULL](#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_cost]}) || [TRIM](#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_cost]}) == "" ? NULL(DT_NUMERIC,10,2) : (DT_NUMERIC,10,2)#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_cost]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(prd_cost) || TRIM(prd_cost) == "" ? NULL(DT_NUMERIC,10,2) : (DT_NUMERIC,10,2)prd_cost</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_line]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_line]"
+                      name="dc_prd_line"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[TRIM](#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_line]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">TRIM(prd_line)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_start_dt]"
+                      dataType="date"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_start_dt]"
+                      name="dc_prd_start_dt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[LEN]([TRIM](#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_start_dt]})) == 10 ? (DT_DATE)#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_start_dt]} : NULL(DT_DATE)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">LEN(TRIM(prd_start_dt)) == 10 ? (DT_DATE)prd_start_dt : NULL(DT_DATE)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_end_dt]"
+                      dataType="date"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_end_dt]"
+                      name="dc_prd_end_dt"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[LEN]([TRIM](#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_end_dt]})) == 10 ? (DT_DATE)#{Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_end_dt]} : NULL(DT_DATE)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">LEN(TRIM(prd_end_dt)) == 10 ? (DT_DATE)prd_end_dt : NULL(DT_DATE)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\DER.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DER.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\DER.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\OLE_DST_ods_product"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="OLE_DST_ods_product"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[ods_product]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\OLE_DST_ods_product.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.A24_FP_ODS]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.A24_FP_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].Columns[dc_prd_id]"
+                      cachedDataType="i4"
+                      cachedName="dc_prd_id"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_id]"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_id]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].Columns[dc_prd_cost]"
+                      cachedDataType="numeric"
+                      cachedName="dc_prd_cost"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_cost]"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_cost]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].Columns[dc_prd_start_dt]"
+                      cachedDataType="date"
+                      cachedName="dc_prd_start_dt"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_start_dt]"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_start_dt]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].Columns[dc_prd_end_dt]"
+                      cachedDataType="date"
+                      cachedName="dc_prd_end_dt"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_end_dt]"
+                      lineageId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée].Columns[dc_prd_end_dt]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].Columns[dc_prd_key_str]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="dc_prd_key_str"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_key]"
+                      lineageId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données].Columns[dc_prd_key_str]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].Columns[dc_prd_nm_str]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="dc_prd_nm_str"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_nm]"
+                      lineageId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données].Columns[dc_prd_nm_str]" />
+                    <inputColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].Columns[dc_prd_line_str]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="10"
+                      cachedName="dc_prd_line_str"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_line]"
+                      lineageId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données].Columns[dc_prd_line_str]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_id]"
+                      dataType="i4"
+                      name="prd_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_key]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="prd_key" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_nm]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="prd_nm" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_cost]"
+                      dataType="numeric"
+                      name="prd_cost"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_line]"
+                      codePage="1252"
+                      dataType="str"
+                      length="10"
+                      name="prd_line" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_start_dt]"
+                      dataType="dbDate"
+                      name="prd_start_dt" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB].ExternalColumns[prd_end_dt]"
+                      dataType="dbDate"
+                      name="prd_end_dt" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\OLE_DST_ods_product.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\OLE_DST_ods_product.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_DST_ods_product.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\OLE_DST_ods_product.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Tâche de flux de données\OLE_SRC_ods_product"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="OLE_SRC_ods_product"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[sta_product]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[localhost.A24_FP_sta]"
+                  connectionManagerRefId="Package.ConnectionManagers[localhost.A24_FP_sta]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_id]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_id]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_id]"
+                      name="prd_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_key]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_key]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_key]"
+                      name="prd_key"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_nm]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_nm]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_nm]"
+                      name="prd_nm"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_cost]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_cost]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_cost]"
+                      name="prd_cost"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_line]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_line]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_line]"
+                      name="prd_line"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_start_dt]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_start_dt]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_start_dt]"
+                      name="prd_start_dt"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_end_dt]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_end_dt]"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].Columns[prd_end_dt]"
+                      name="prd_end_dt"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="prd_id" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_key]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="prd_key" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_nm]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="prd_nm" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_cost]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="prd_cost" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_line]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="prd_line" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_start_dt]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="prd_start_dt" />
+                    <externalMetadataColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB].ExternalColumns[prd_end_dt]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="prd_end_dt" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_id]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_id]"
+                      name="prd_id" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_key]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_key]"
+                      name="prd_key" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_nm]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_nm]"
+                      name="prd_nm" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_cost]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_cost]"
+                      name="prd_cost" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_line]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_line]"
+                      name="prd_line" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_start_dt]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_start_dt]"
+                      name="prd_start_dt" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_end_dt]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[prd_end_dt]"
+                      name="prd_end_dt" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de colonne dérivée]"
+              endId="Package\Tâche de flux de données\CSPL.Inputs[Entrée de fractionnement conditionnel]"
+              name="Sortie de colonne dérivée"
+              startId="Package\Tâche de flux de données\DER.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de conversion de données]"
+              endId="Package\Tâche de flux de données\OLE_DST_ods_product.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de conversion de données"
+              startId="Package\Tâche de flux de données\DCNV.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\Tâche de flux de données.Paths[Sortie de source OLE DB]"
+              endId="Package\Tâche de flux de données\DER.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de source OLE DB"
+              startId="Package\Tâche de flux de données\OLE_SRC_ods_product.Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\Tâche de flux de données.Paths[valid rows]"
+              endId="Package\Tâche de flux de données\DCNV.Inputs[Entrée de conversion de données]"
+              name="valid rows"
+              startId="Package\Tâche de flux de données\CSPL.Outputs[valid rows]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{56545F87-75D9-4B1F-9D46-EFC7FB70E281}"
+      DTS:From="Package\sql_truncate ODS_product"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Tâche de flux de données" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="197.6,41.6"
+          Id="Package\Tâche de flux de données"
+          TopLeft="326.333315803774,179.699998788635" />
+        <NodeLayout
+          Size="200.8,41.6"
+          Id="Package\sql_truncate ODS_product"
+          TopLeft="324.166648954982,84.9333327427175" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="424.849982379378,126.533332742718">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,53.1666660459175"
+              Start="0,0"
+              End="0,45.6666660459175">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.6666660459175" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Tâche de flux de données">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="189.6,41.6"
+          Id="Package\Tâche de flux de données\OLE_SRC_ods_product"
+          TopLeft="321.333316076962,59.2333329596785" />
+        <NodeLayout
+          Size="100,41.6"
+          Id="Package\Tâche de flux de données\DER"
+          TopLeft="332.999983745317,136.033332634237" />
+        <NodeLayout
+          Size="188.8,41.6"
+          Id="Package\Tâche de flux de données\OLE_DST_ods_product"
+          TopLeft="304.666655238304,377.966664707992" />
+        <NodeLayout
+          Size="108,41.6"
+          Id="Package\Tâche de flux de données\DCNV"
+          TopLeft="304.666650320921,282.990031550867" />
+        <NodeLayout
+          Size="105.6,41.6"
+          Id="Package\Tâche de flux de données\CSPL"
+          TopLeft="305.499986886979,213.699998969436" />
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[valid rows]"
+          TopLeft="358.48331860395,255.299998969436">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.690032581431"
+              Start="0,0"
+              End="0,20.190032581431">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.190032581431" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-23.08158203125,5.22050457196551,46.1631640625,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de source OLE DB]"
+          TopLeft="416.133316076962,100.833332959679">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-33.133332331645,35.1999996745585"
+              Start="0,0"
+              End="-33.133332331645,27.6999996745585">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.5999998372793" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.5999998372793"
+                    Point2="0,17.5999998372793"
+                    Point3="-4,17.5999998372793" />
+                  <mssgle:LineSegment
+                    End="-29.133332331645,17.5999998372793" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-29.133332331645,17.5999998372793"
+                    Point2="-33.133332331645,17.5999998372793"
+                    Point3="-33.133332331645,21.5999998372793" />
+                  <mssgle:LineSegment
+                    End="-33.133332331645,27.6999996745585" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de conversion de données]"
+          TopLeft="358.666650320921,324.590031550867">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="40.4000049173829,53.376633157125"
+              Start="0,0"
+              End="40.4000049173829,45.876633157125">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.6883165785625" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.6883165785625"
+                    Point2="0,26.6883165785625"
+                    Point3="4,26.6883165785625" />
+                  <mssgle:LineSegment
+                    End="36.4000049173829,26.6883165785625" />
+                  <mssgle:CubicBezierSegment
+                    Point1="36.4000049173829,26.6883165785625"
+                    Point2="40.4000049173829,26.6883165785625"
+                    Point3="40.4000049173829,30.6883165785625" />
+                  <mssgle:LineSegment
+                    End="40.4000049173829,45.876633157125" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tâche de flux de données.Paths[Sortie de colonne dérivée]"
+          TopLeft="382.999983745317,177.633332634237">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-24.699996858338,36.066666335199"
+              Start="0,0"
+              End="-24.699996858338,28.566666335199">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.0333331675995" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.0333331675995"
+                    Point2="0,18.0333331675995"
+                    Point3="-4,18.0333331675995" />
+                  <mssgle:LineSegment
+                    End="-20.699996858338,18.0333331675995" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-20.699996858338,18.0333331675995"
+                    Point2="-24.699996858338,18.0333331675995"
+                    Point3="-24.699996858338,22.0333331675995" />
+                  <mssgle:LineSegment
+                    End="-24.699996858338,28.566666335199" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tâche de flux de données\OLE_SRC_ods_product">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tâche de flux de données\OLE_DST_ods_product">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
